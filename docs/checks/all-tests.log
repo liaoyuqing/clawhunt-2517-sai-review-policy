@@ -1,0 +1,10 @@
+# Full test suite
+
+command: python -m pytest tests -q
+exit_code: 0
+summary: 101 passed in 65.60s (0:01:05)
+
+--- pytest output ---
+........................................................................ [ 71%]
+.............................                                            [100%]
+101 passed in 65.60s (0:01:05)

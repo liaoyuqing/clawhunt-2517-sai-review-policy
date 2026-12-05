@@ -1,0 +1,9 @@
+# suite: conditions
+
+command: python -m pytest tests/test_conditions.py -q
+exit_code: 0
+summary: 23 passed in 1.95s
+
+--- pytest output ---
+.......................                                                  [100%]
+23 passed in 1.95s

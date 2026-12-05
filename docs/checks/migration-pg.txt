@@ -1,0 +1,25 @@
+# Alembic 迁移（真实 PostgreSQL 16）
+
+server: PostgreSQL 16.16
+temporary database: sai_mig_15237f3640 (创建于测试前，结束后 DROP)
+
+## upgrade head
+exit: 0
+alembic_version: 0001_sai_review_policy
+tables: alembic_version, sai_audit_log, sai_review_policy
+condition_json 列类型: jsonb
+indexes: ix_sai_review_policy_match, ix_sai_review_policy_org_id, ix_sai_review_policy_task_type, sai_review_policy_pkey, uq_sai_review_policy_org_code
+种子行数: 14
+按级别分布: L1=4, L2=6, L3=4
+JSONB 按键查询 condition_json->>'op'='gt' 命中: quote_draft.discount_rate_gt
+
+## 再次 upgrade head（幂等）
+种子行数: 14（与上次相同即幂等）
+
+## downgrade base
+剩余表: alembic_version
+
+## 再次 upgrade head
+种子行数: 14
+
+RESULT: PASS

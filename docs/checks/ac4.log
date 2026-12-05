@@ -1,0 +1,9 @@
+# AC4 check
+
+command: python -m pytest tests/test_api.py::TestPutPermissionAc4 tests/test_api.py::TestPutValidation -q
+exit_code: 0
+summary: 14 passed in 10.62s
+
+--- pytest output ---
+..............                                                           [100%]
+14 passed in 10.62s

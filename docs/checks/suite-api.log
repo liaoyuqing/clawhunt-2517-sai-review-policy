@@ -1,0 +1,9 @@
+# suite: api
+
+command: python -m pytest tests/test_api.py -q
+exit_code: 0
+summary: 24 passed in 5.91s
+
+--- pytest output ---
+........................                                                 [100%]
+24 passed in 5.91s

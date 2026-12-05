@@ -1,0 +1,22 @@
+# AC2 折扣超上限与其余 L3 触发场景
+
+每行都是真实调用 resolve_review_level，策略行从库里读回。
+最后三条是对照组：期望**不**抬到 L3，用来证明判据不是一律抬级。
+
+#   场景                                    级别     命中策略                                        超限信号
+------------------------------------------------------------------------------------------------------------
+1   gold 级要 20%（上限 12%）                   L3     quote_draft.discount_over_limit             True
+2   platinum 级要 18%（上限 15%）               L3     quote_draft.discount_over_limit             True
+3   未知等级要 30%（无折扣额度）                      L3     quote_draft.discount_over_limit             True
+4   上游直接声明超限（未带折扣率）                       L3     quote_draft.discount_over_limit             True
+5   非标付款条款 milestone                      L3     quote_draft.nonstandard_payment_terms       False
+6   非标付款条款 custom                         L3     quote_draft.nonstandard_payment_terms       False
+7   方案书引用未发布权益                            L3     proposal_draft.unpublished_benefit          False
+8   方案书无发布清单可查（fail-closed）               L3     proposal_draft.unpublished_benefit          False
+9   对照：gold 正好 12%（等于上限，不越界）              L2     (基线/默认)                                     False
+10  对照：标准条款 net_30 + 2%                   L2     (基线/默认)                                     False
+11  对照：权益全部已发布                            L2     (基线/默认)                                     False
+------------------------------------------------------------------------------------------------------------
+应判 L3 的用例: 8 条，实测全部 L3
+对照组（不得判 L3）: 3 条，实测均未抬级
+RESULT: PASS

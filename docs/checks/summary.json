@@ -1,0 +1,38 @@
+{
+  "ac1": {
+    "exit_code": 0,
+    "summary": "13 passed in 1.59s"
+  },
+  "ac2": {
+    "exit_code": 0,
+    "summary": "11 passed in 0.48s"
+  },
+  "ac3": {
+    "exit_code": 0,
+    "summary": "16 passed in 2.07s"
+  },
+  "ac4": {
+    "exit_code": 0,
+    "summary": "14 passed in 10.62s"
+  },
+  "suite-conditions": {
+    "exit_code": 0,
+    "summary": "23 passed in 1.95s"
+  },
+  "suite-seed": {
+    "exit_code": 0,
+    "summary": "9 passed in 1.87s"
+  },
+  "suite-api": {
+    "exit_code": 0,
+    "summary": "24 passed in 5.91s"
+  },
+  "suite-pg": {
+    "exit_code": 0,
+    "summary": "7 passed in 33.50s"
+  },
+  "all": {
+    "exit_code": 0,
+    "summary": "101 passed in 65.60s (0:01:05)"
+  }
+}

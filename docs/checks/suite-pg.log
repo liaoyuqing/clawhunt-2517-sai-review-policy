@@ -1,0 +1,9 @@
+# suite: pg
+
+command: python -m pytest tests/test_pg.py -q
+exit_code: 0
+summary: 7 passed in 33.50s
+
+--- pytest output ---
+.......                                                                  [100%]
+7 passed in 33.50s

@@ -1,0 +1,124 @@
+# AC3 穷举判定网格
+
+维度：7 种 task_type × 16 种上下文 = 112 次判定
+断言：每一次结果都是 L1/L2/L3 之一，不存在空值、None 或免复核。
+
+task_type         上下文                               判定      命中策略
+------------------------------------------------------------------------------------------------
+lead_enrich       空 output / 空 context              L1      (基线/默认)
+lead_enrich       折扣 0                              L1      (基线/默认)
+lead_enrich       折扣 5% standard                    L1      (基线/默认)
+lead_enrich       折扣 15% platinum（等于上限）             L1      (基线/默认)
+lead_enrich       折扣 15.00001%                      L1      (基线/默认)
+lead_enrich       折扣 99% gold                       L1      (基线/默认)
+lead_enrich       折扣为 null                          L1      (基线/默认)
+lead_enrich       折扣是字符串 "0.40"                     L1      (基线/默认)
+lead_enrich       非标条款 milestone                    L1      (基线/默认)
+lead_enrich       标准条款 net_30                       L1      (基线/默认)
+lead_enrich       引用 2 项权益、只发布 1 项                  L1      (基线/默认)
+lead_enrich       权益引用为空数组                          L1      (基线/默认)
+lead_enrich       低置信度补全                            L2      lead_enrich.low_confidence
+lead_enrich       纪要缺摘要                             L1      (基线/默认)
+lead_enrich       跨园区分配                             L1      (基线/默认)
+lead_enrich       嵌套异常结构                            L1      (基线/默认)
+lead_assess       空 output / 空 context              L1      (基线/默认)
+lead_assess       折扣 0                              L1      (基线/默认)
+lead_assess       折扣 5% standard                    L1      (基线/默认)
+lead_assess       折扣 15% platinum（等于上限）             L1      (基线/默认)
+lead_assess       折扣 15.00001%                      L1      (基线/默认)
+lead_assess       折扣 99% gold                       L1      (基线/默认)
+lead_assess       折扣为 null                          L1      (基线/默认)
+lead_assess       折扣是字符串 "0.40"                     L1      (基线/默认)
+lead_assess       非标条款 milestone                    L1      (基线/默认)
+lead_assess       标准条款 net_30                       L1      (基线/默认)
+lead_assess       引用 2 项权益、只发布 1 项                  L1      (基线/默认)
+lead_assess       权益引用为空数组                          L1      (基线/默认)
+lead_assess       低置信度补全                            L1      (基线/默认)
+lead_assess       纪要缺摘要                             L1      (基线/默认)
+lead_assess       跨园区分配                             L1      (基线/默认)
+lead_assess       嵌套异常结构                            L1      (基线/默认)
+lead_dedup        空 output / 空 context              L1      (基线/默认)
+lead_dedup        折扣 0                              L1      (基线/默认)
+lead_dedup        折扣 5% standard                    L1      (基线/默认)
+lead_dedup        折扣 15% platinum（等于上限）             L1      (基线/默认)
+lead_dedup        折扣 15.00001%                      L1      (基线/默认)
+lead_dedup        折扣 99% gold                       L1      (基线/默认)
+lead_dedup        折扣为 null                          L1      (基线/默认)
+lead_dedup        折扣是字符串 "0.40"                     L1      (基线/默认)
+lead_dedup        非标条款 milestone                    L1      (基线/默认)
+lead_dedup        标准条款 net_30                       L1      (基线/默认)
+lead_dedup        引用 2 项权益、只发布 1 项                  L1      (基线/默认)
+lead_dedup        权益引用为空数组                          L1      (基线/默认)
+lead_dedup        低置信度补全                            L1      (基线/默认)
+lead_dedup        纪要缺摘要                             L1      (基线/默认)
+lead_dedup        跨园区分配                             L1      (基线/默认)
+lead_dedup        嵌套异常结构                            L1      (基线/默认)
+visit_minutes     空 output / 空 context              L2      visit_minutes.missing_summary
+visit_minutes     折扣 0                              L2      visit_minutes.missing_summary
+visit_minutes     折扣 5% standard                    L2      visit_minutes.missing_summary
+visit_minutes     折扣 15% platinum（等于上限）             L2      visit_minutes.missing_summary
+visit_minutes     折扣 15.00001%                      L2      visit_minutes.missing_summary
+visit_minutes     折扣 99% gold                       L2      visit_minutes.missing_summary
+visit_minutes     折扣为 null                          L2      visit_minutes.missing_summary
+visit_minutes     折扣是字符串 "0.40"                     L2      visit_minutes.missing_summary
+visit_minutes     非标条款 milestone                    L2      visit_minutes.missing_summary
+visit_minutes     标准条款 net_30                       L2      visit_minutes.missing_summary
+visit_minutes     引用 2 项权益、只发布 1 项                  L2      visit_minutes.missing_summary
+visit_minutes     权益引用为空数组                          L2      visit_minutes.missing_summary
+visit_minutes     低置信度补全                            L2      visit_minutes.missing_summary
+visit_minutes     纪要缺摘要                             L2      visit_minutes.missing_summary
+visit_minutes     跨园区分配                             L2      visit_minutes.missing_summary
+visit_minutes     嵌套异常结构                            L2      visit_minutes.missing_summary
+lead_assign       空 output / 空 context              L2      (基线/默认)
+lead_assign       折扣 0                              L2      (基线/默认)
+lead_assign       折扣 5% standard                    L2      (基线/默认)
+lead_assign       折扣 15% platinum（等于上限）             L2      (基线/默认)
+lead_assign       折扣 15.00001%                      L2      (基线/默认)
+lead_assign       折扣 99% gold                       L2      (基线/默认)
+lead_assign       折扣为 null                          L2      (基线/默认)
+lead_assign       折扣是字符串 "0.40"                     L2      (基线/默认)
+lead_assign       非标条款 milestone                    L2      (基线/默认)
+lead_assign       标准条款 net_30                       L2      (基线/默认)
+lead_assign       引用 2 项权益、只发布 1 项                  L2      (基线/默认)
+lead_assign       权益引用为空数组                          L2      (基线/默认)
+lead_assign       低置信度补全                            L2      (基线/默认)
+lead_assign       纪要缺摘要                             L2      (基线/默认)
+lead_assign       跨园区分配                             L2      lead_assign.cross_site
+lead_assign       嵌套异常结构                            L2      (基线/默认)
+quote_draft       空 output / 空 context              L2      (基线/默认)
+quote_draft       折扣 0                              L2      (基线/默认)
+quote_draft       折扣 5% standard                    L2      (基线/默认)
+quote_draft       折扣 15% platinum（等于上限）             L2      (基线/默认)
+quote_draft       折扣 15.00001%                      L3      quote_draft.discount_over_limit
+quote_draft       折扣 99% gold                       L3      quote_draft.discount_over_limit
+quote_draft       折扣为 null                          L2      (基线/默认)
+quote_draft       折扣是字符串 "0.40"                     L2      (基线/默认)
+quote_draft       非标条款 milestone                    L3      quote_draft.nonstandard_payment_terms
+quote_draft       标准条款 net_30                       L2      (基线/默认)
+quote_draft       引用 2 项权益、只发布 1 项                  L2      (基线/默认)
+quote_draft       权益引用为空数组                          L2      (基线/默认)
+quote_draft       低置信度补全                            L2      (基线/默认)
+quote_draft       纪要缺摘要                             L2      (基线/默认)
+quote_draft       跨园区分配                             L2      (基线/默认)
+quote_draft       嵌套异常结构                            L2      (基线/默认)
+proposal_draft    空 output / 空 context              L2      (基线/默认)
+proposal_draft    折扣 0                              L2      (基线/默认)
+proposal_draft    折扣 5% standard                    L2      (基线/默认)
+proposal_draft    折扣 15% platinum（等于上限）             L2      (基线/默认)
+proposal_draft    折扣 15.00001%                      L2      (基线/默认)
+proposal_draft    折扣 99% gold                       L2      (基线/默认)
+proposal_draft    折扣为 null                          L2      (基线/默认)
+proposal_draft    折扣是字符串 "0.40"                     L2      (基线/默认)
+proposal_draft    非标条款 milestone                    L2      (基线/默认)
+proposal_draft    标准条款 net_30                       L2      (基线/默认)
+proposal_draft    引用 2 项权益、只发布 1 项                  L3      proposal_draft.unpublished_benefit
+proposal_draft    权益引用为空数组                          L2      (基线/默认)
+proposal_draft    低置信度补全                            L2      (基线/默认)
+proposal_draft    纪要缺摘要                             L2      (基线/默认)
+proposal_draft    跨园区分配                             L2      (基线/默认)
+proposal_draft    嵌套异常结构                            L2      (基线/默认)
+------------------------------------------------------------------------------------------------
+总判定次数: 112
+级别分布: L1=47 L2=61 L3=4
+空值/越界结果: 0
+RESULT: PASS

@@ -1,0 +1,19 @@
+# AC1 默认级别矩阵
+
+判定输入取自本表 SAMPLE 列，实际判定走的是库里的策略行（seed 后读回）。
+
+task_type         期望默认      实测判定      命中策略                              回落    
+------------------------------------------------------------------------------
+lead_enrich       L1        L1        None                              yes   
+lead_assess       L1        L1        None                              yes   
+lead_dedup        L1        L1        None                              yes   
+visit_minutes     L1        L1        None                              yes   
+lead_assign       L2        L2        None                              yes   
+quote_draft       L2        L2        None                              yes   
+proposal_draft    L2        L2        None                              yes   
+------------------------------------------------------------------------------
+七类全部与默认策略一致: PASS
+task_type 覆盖数: 7 / 7
+
+说明：lead_enrich / visit_minutes / lead_assign 的示例输入特意避开条件行，
+      所以命中基线行、回落标记为 yes —— 这正是「无命中回落默认级别」的正常形态。

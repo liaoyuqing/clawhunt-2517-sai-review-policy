@@ -1,0 +1,9 @@
+# AC3 check
+
+command: python -m pytest tests/test_resolver.py::TestAc3DisableFallsBackToDefault tests/test_resolver.py::TestNoExemptPathProperty -q
+exit_code: 0
+summary: 16 passed in 2.07s
+
+--- pytest output ---
+................                                                         [100%]
+16 passed in 2.07s

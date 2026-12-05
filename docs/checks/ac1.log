@@ -1,0 +1,9 @@
+# AC1 check
+
+command: python -m pytest tests/test_resolver.py::TestAc1DefaultsPerTaskType tests/test_seed.py::TestSeed::test_seed_rows_match_code_constants tests/test_seed.py::TestSeed::test_every_task_type_has_baseline_row -q
+exit_code: 0
+summary: 13 passed in 1.59s
+
+--- pytest output ---
+.............                                                            [100%]
+13 passed in 1.59s

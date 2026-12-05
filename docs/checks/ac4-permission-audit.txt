@@ -1,0 +1,39 @@
+# AC4 权限与审计
+
+用真实的 FastAPI app + TestClient 跑，身份由桩 IAM 从请求头解析。
+
+## 1. 业务员 PUT → 403
+  PUT /api/sai/review-policies/49922388-6faf-573e-8c8a-8e66cd0259c5
+  headers: X-SAI-User-Id=u-sales-01  X-SAI-Roles=sales
+  status: 403
+  body:   {'detail': {'code': 'forbidden', 'message': '仅招商主管及以上角色可修改复核策略', 'role': 'sales', 'required': 'sales_manager'}}
+  策略是否被改动: 否
+  enabled 仍是: True
+
+## 2. 招商主管 PUT → 200
+  headers: X-SAI-User-Id=u-mgr-01  X-SAI-Roles=sales_manager
+  status: 200
+  changed_fields: ['enabled', 'note']
+  audit_id: fe456fef-9cee-442a-9018-631084986df5
+
+## 3. 审计表里的那一行
+  sai_audit_log 命中行数: 1
+  action:      sai.review_policy.update
+  target_type: sai_review_policy
+  target_id:   49922388-6faf-573e-8c8a-8e66cd0259c5
+  actor_id:    u-mgr-01
+  actor_role:  sales_manager
+  before.enabled: True
+  after.enabled:  False
+  before.note: 折扣率超出价格规则表允许上限（eq 算子，信号由价格规则表推导）
+  after.note:  临时关闭：人工审批窗口期
+
+## 4. 连续三次修改 → 三条审计
+  三次 PUT 后该策略的审计行数: 3
+
+## 5. 其它角色的门禁
+  role=finance  status=200
+  role=admin    status=200
+  role=intern   status=403
+
+RESULT: PASS

@@ -1,0 +1,9 @@
+# AC2 check
+
+command: python -m pytest tests/test_resolver.py::TestAc2DiscountOverLimitGoesL3 -q
+exit_code: 0
+summary: 11 passed in 0.48s
+
+--- pytest output ---
+...........                                                              [100%]
+11 passed in 0.48s
