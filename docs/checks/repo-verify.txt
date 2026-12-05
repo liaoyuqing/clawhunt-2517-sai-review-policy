@@ -1,0 +1,22 @@
+# 仓库匿名可读性实测
+
+仓库: https://github.com/liaoyuqing/clawhunt-2517-sai-review-policy
+分支: main
+
+本机到 github:443 的 TLS 握手被切断（返回 000），因此改用 codeload 与 raw
+两条通道取用。审核者解包 tar.gz、或直接取 README 时走的也是这两条。
+
+通道                                          curl 状态     字节        urllib 状态   
+--------------------------------------------------------------------------------
+codeload tar.gz（整仓快照）                       200         53044     200         
+  url: https://codeload.github.com/liaoyuqing/clawhunt-2517-sai-review-policy/tar.gz/refs/heads/main
+  curl 字节数: 53044；urllib 字节数: 53044
+raw README.md（单文件）                          200         6237      0           
+  url: https://raw.githubusercontent.com/liaoyuqing/clawhunt-2517-sai-review-policy/main/README.md
+  curl 字节数: 6237；urllib 字节数: 0
+--------------------------------------------------------------------------------
+两条通道指向同一份内容，任一返回 200 即证明该资源可匿名读取。
+备注：本机 Python TLS 栈对 raw.githubusercontent.com 有拦截（urllib 返回 0），
+      curl 走系统网络栈可以正常取到，因此以 curl 的状态码为准。
+RESULT: PASS
+

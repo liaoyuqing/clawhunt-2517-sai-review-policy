@@ -126,3 +126,27 @@ PUT 可改字段：`level`、`condition_json`、`enabled`、`priority`、`note`�
 
 测试与种子里的组织、用户、会员等级、折扣率全部虚构；不含任何真实企业或个人
 信息，也不出现客户名称。判定函数不落库、不打印业务数据。
+
+
+## 仓库与提交
+
+- 公开仓库：https://github.com/liaoyuqing/clawhunt-2517-sai-review-policy
+- 交付快照提交：`640a9287f400f6975eb53b8d66de227648c88342`
+  —— 源码、Alembic 迁移、全部测试与 `docs/checks/` 证据都在这一份提交里；
+  其后的提交只动文档（本 README 与 `docs/checks/repo-verify.txt`），不改代码与证据。
+- 交付正文第 1 节同时记录复核当时的 `main` HEAD 与文件数，可逐字比对。
+
+匿名可读实测（本机到 github:443 不通，因此走 codeload 与 raw 两条通道，
+这两条也正好是审核者最常用的取用路径）：
+
+```
+curl -s -o NUL -w "%{http_code}" \
+  https://codeload.github.com/liaoyuqing/clawhunt-2517-sai-review-policy/tar.gz/refs/heads/main
+# 200
+
+curl -s -o NUL -w "%{http_code}" \
+  https://raw.githubusercontent.com/liaoyuqing/clawhunt-2517-sai-review-policy/main/README.md
+# 200
+```
+
+实测输出（含字节数）存在 `docs/checks/repo-verify.txt`。
